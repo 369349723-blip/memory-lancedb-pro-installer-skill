@@ -160,6 +160,17 @@ Use:
 - Schema reset / backup procedure: `references/schema-repair.md`
 - Validation checklist: `references/validation.md`
 
+## Bundled automation
+
+- `scripts/install.sh` — conservative bootstrap script for a fresh machine. It:
+  - wires `plugins.load.paths`
+  - sets `plugins.slots.memory`
+  - writes the known-good plugin config
+  - pulls `nomic-embed-text` with Ollama
+  - restarts the OpenClaw gateway
+
+Use it when the user wants the fastest path on another machine and the plugin directory already exists at `~/.openclaw/workspace/plugins/memory-lancedb-pro`.
+
 ## Important guardrails
 
 - Prefer the smallest repair that restores correctness.
